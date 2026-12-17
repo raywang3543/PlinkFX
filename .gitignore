@@ -12,3 +12,4 @@ gallery/public/
 site/
 *.tgz
 .claude/
+/.electron/

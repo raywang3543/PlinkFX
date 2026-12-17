@@ -13,28 +13,14 @@ fi
 
 CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
-if [[ "$(uname -s)" == "Darwin" ]]; then
-  arch="$(uname -m)"
-  [[ "$arch" != "x86_64" ]] || arch="x64"
-  client="$PWD/out/desktop/PlinkFX-darwin-$arch/PlinkFX.app"
-  if [[ -x "$client/Contents/MacOS/PlinkFX" ]]; then
-    exec open -a "$client" "$@"
-  fi
-fi
-
 if ! command -v node >/dev/null || ! command -v pnpm >/dev/null; then
   printf '从源码构建或启动客户端需要 Node.js 22.12+ 和 pnpm。\n' >&2
   exit 1
 fi
 
-if [[ ! -f node_modules/.modules.yaml || ! -x node_modules/.bin/electron || ! -x node_modules/.bin/vite ]]; then
+if [[ ! -f node_modules/electron/shared-runtime.cjs || ! -x node_modules/.bin/electron || ! -x node_modules/.bin/vite ]]; then
   pnpm install --frozen-lockfile --prod=false
 fi
 
-if [[ "$(uname -s)" == "Darwin" ]]; then
-  pnpm run desktop:package
-  client="$PWD/out/desktop/PlinkFX-darwin-$(node -p 'process.arch')/PlinkFX.app"
-  exec open -a "$client" "$@"
-fi
-
-exec pnpm run desktop:start "$@"
+pnpm run gallery:build
+exec ./node_modules/.bin/electron desktop "$@"

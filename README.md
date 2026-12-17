@@ -347,6 +347,12 @@ The engine, CLI, gallery and skill.
 
 </td></tr></table>
 
+## Desktop client
+
+Use Node.js 24 and pnpm 10.30.1. Run `pnpm install --frozen-lockfile` to apply the pinned Electron patch, then `pnpm run client`. You can also use `./start-client.sh` or `start-client.bat`. The first launch installs Electron in `.electron/<version>/<platform>-<arch>/` for a standalone clone. SakuraGame submodules share `ThirdParty/.electron/`.
+
+Use `pnpm run desktop:package` to create a separate macOS app.
+
 ## Contributing
 
 New sounds are the best contribution: open the gallery, tweak something until it fits a moment in
