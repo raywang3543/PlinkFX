@@ -22,17 +22,17 @@ if command -v curl >/dev/null &&
   exit 0
 fi
 
-if ! command -v node >/dev/null || ! command -v npm >/dev/null; then
-  printf '启动网页服务需要 Node.js 22.12+ 和 npm。\n' >&2
+if ! command -v node >/dev/null || ! command -v pnpm >/dev/null; then
+  printf '启动网页服务需要 Node.js 22.12+ 和 pnpm。\n' >&2
   exit 1
 fi
 
-if [[ ! -x node_modules/.bin/vite ]]; then
-  npm ci
+if [[ ! -f node_modules/.modules.yaml || ! -x node_modules/.bin/vite ]]; then
+  pnpm install --frozen-lockfile --prod=false
 fi
 
 if [[ ! -s site/index.html ]]; then
-  npm run gallery:build
+  pnpm run gallery:build
 fi
 
 printf '正在启动 PlinkFX 网页服务：%s\n' "$url"

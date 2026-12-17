@@ -3,7 +3,7 @@
 Three ways:
 
 **1. Synthesize in the browser (no files).** `npm i plinkfx`, then call `play("coin")` from anywhere in
-your scene. `index.html` here is a working example (run `npm run build` in the repo root, serve the repo
+your scene. `index.html` here is a working example (run `pnpm run build` in the repo root, serve the repo
 folder with any static server and open `examples/phaser/`). To share one AudioContext with Phaser, pass
 `audio: { context: context() }` in the game config.
 

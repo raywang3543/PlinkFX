@@ -25,13 +25,15 @@ if not errorlevel 1 (
     exit /b 0
 )
 pushd "%~dp0" || exit /b 1
-if not exist "node_modules\.bin\vite.cmd" (
-    call npm ci
-    if errorlevel 1 goto failed
-)
+if not exist "node_modules\.modules.yaml" goto install
+if exist "node_modules\.bin\vite.cmd" goto launch
+:install
+call pnpm install --frozen-lockfile --prod=false
+if errorlevel 1 goto failed
+:launch
 node -e "if(!require('node:fs').statSync('site/index.html',{throwIfNoEntry:false})?.size) process.exit(1)"
 if errorlevel 1 (
-    call npm run gallery:build
+    call pnpm run gallery:build
     if errorlevel 1 goto failed
 )
 echo Starting %url%

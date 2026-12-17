@@ -31,7 +31,7 @@ test("catalogue has at least 120 sounds in at least 10 categories", () => {
   expect(new Set(library.map((e) => e.cat)).size).toBeGreaterThanOrEqual(10);
 });
 
-test("generated code is in sync with library/ (run npm run bake)", () => {
+test("generated code is in sync with library/ (run pnpm run bake)", () => {
   expect(catalog.sounds.map((s) => s.name)).toEqual(library.map((e) => e.name));
   for (const e of library) {
     const s = (gen as unknown as Record<string, Sound>)[camel(e.name)];

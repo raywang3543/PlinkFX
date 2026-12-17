@@ -286,7 +286,7 @@ npx plinkfx render door-heavy --png door.png        # see a sound: waveform + sp
 
 ## How the sounds are measured
 
-`npm run bake` renders and levels every sound, and the test suite checks all four takes of each one on
+`pnpm run bake` renders and levels every sound, and the test suite checks all four takes of each one on
 Linux, macOS and Windows:
 
 - **Loudness:** each category has a target, measured as max momentary loudness per ITU-R BS.1770
@@ -302,7 +302,7 @@ Linux, macOS and Windows:
   is part of the tests.
 - **Variation:** the four takes differ (pitch spread per sound, slightly different decay, new noise).
 - **Ears:** numbers can't tell a good sound from a dull one. A spectrogram of every category is checked
-  during development (`npm run bake -- --reels`), but a headphone pass over all sounds isn't finished yet.
+  during development (`pnpm run bake --reels`), but a headphone pass over all sounds isn't finished yet.
   If one sounds wrong to you, [open an issue](https://github.com/maximilianfeix/plinkfx/issues) with its name.
 
 The meter is exported too: `import { measure } from "plinkfx/meter"`, or `npx plinkfx measure file.wav`

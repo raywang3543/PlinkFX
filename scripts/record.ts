@@ -3,7 +3,7 @@
  * the audio is tapped from the page's own AudioContext output with a
  * MediaRecorder while Playwright records the screen, then both are muxed.
  *
- *   npm run gallery:build && node scripts/serve.ts site 7003 &
+ *   pnpm run gallery:build && node scripts/serve.ts site 7003 &
  *   node scripts/record.ts            -> docs/media/{hero-16x9.mp4, hero-1x1.mp4, gallery.gif}
  */
 import { chromium, type Page } from "@playwright/test";

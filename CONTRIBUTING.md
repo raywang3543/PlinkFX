@@ -2,6 +2,8 @@
 
 Thanks for helping. The most useful thing you can add is a good sound.
 
+Use Node.js 24 and pnpm 10.30.1. Run `pnpm install --frozen-lockfile` in this repository before building or testing.
+
 ## Add a sound
 
 1. Find the closest sound in the [gallery](https://maximilianfeix.github.io/plinkfx/), tweak it with the
@@ -11,14 +13,13 @@ Thanks for helping. The most useful thing you can add is a good sound.
 3. Run:
 
    ```bash
-   npm ci
-   npm run bake            # renders, measures and sets the level of every sound
-   npm run bake -- --reels # optional: one WAV + spectrogram per category in .work/reels
-   UPDATE_HASHES=1 npm test
+   pnpm run bake            # renders, measures and sets the level of every sound
+   pnpm run bake --reels    # optional: one WAV + spectrogram per category in .work/reels
+   UPDATE_HASHES=1 pnpm test
    ```
 
 4. **Listen** to all four takes with headphones (`node dist/cli.js render <name> --variant 0..3` after
-   `npm run build`, or `npm run gallery:dev`).
+   `pnpm run build`, or `pnpm run gallery:dev`).
 5. Open a PR. Say where you'd use the sound.
 
 Rules:
@@ -30,9 +31,9 @@ Rules:
 ## Code
 
 ```bash
-npm run typecheck && npm test && npm run build && npm run size
-npm run gallery:dev    # gallery on localhost
-npm run e2e            # Playwright tests against the built gallery (npm run gallery:build first)
+pnpm run typecheck && pnpm test && pnpm run build && pnpm run size
+pnpm run gallery:dev    # gallery on localhost
+pnpm run e2e            # Playwright tests against the built gallery (pnpm run gallery:build first)
 ```
 
-The player in `src/core` has a 3 KB gzip budget (`npm run size`). Keep it dependency-free.
+The player in `src/core` has a 3 KB gzip budget (`pnpm run size`). Keep it dependency-free.

@@ -22,19 +22,19 @@ if [[ "$(uname -s)" == "Darwin" ]]; then
   fi
 fi
 
-if ! command -v node >/dev/null || ! command -v npm >/dev/null; then
-  printf '从源码构建或启动客户端需要 Node.js 22.12+ 和 npm。\n' >&2
+if ! command -v node >/dev/null || ! command -v pnpm >/dev/null; then
+  printf '从源码构建或启动客户端需要 Node.js 22.12+ 和 pnpm。\n' >&2
   exit 1
 fi
 
-if [[ ! -x node_modules/.bin/electron ]]; then
-  npm ci
+if [[ ! -f node_modules/.modules.yaml || ! -x node_modules/.bin/electron || ! -x node_modules/.bin/vite ]]; then
+  pnpm install --frozen-lockfile --prod=false
 fi
 
 if [[ "$(uname -s)" == "Darwin" ]]; then
-  npm run desktop:package
+  pnpm run desktop:package
   client="$PWD/out/desktop/PlinkFX-darwin-$(node -p 'process.arch')/PlinkFX.app"
   exec open -a "$client" "$@"
 fi
 
-exec npm run desktop:start -- "$@"
+exec pnpm run desktop:start "$@"

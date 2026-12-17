@@ -16,11 +16,14 @@ if defined sound_link (
     if errorlevel 1 goto invalid
 )
 pushd "%~dp0" || exit /b 1
-if not exist "node_modules\.bin\electron.cmd" (
-    call npm ci
-    if errorlevel 1 goto failed
-)
-call npm run gallery:build
+if not exist "node_modules\.modules.yaml" goto install
+if not exist "node_modules\.bin\electron.cmd" goto install
+if exist "node_modules\.bin\vite.cmd" goto launch
+:install
+call pnpm install --frozen-lockfile --prod=false
+if errorlevel 1 goto failed
+:launch
+call pnpm run gallery:build
 if errorlevel 1 goto failed
 node "node_modules\electron\cli.js" desktop %*
 set "rc=%errorlevel%"

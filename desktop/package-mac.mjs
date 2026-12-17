@@ -11,7 +11,7 @@ const { version, devDependencies } = JSON.parse(await readFile(join(root, "packa
 
 if (process.platform !== "darwin") throw new Error("请在 macOS 上构建应用包。");
 
-execFileSync("npm", ["run", "gallery:build"], { cwd: root, stdio: "inherit" });
+execFileSync("pnpm", ["run", "gallery:build"], { cwd: root, stdio: "inherit" });
 
 const work = await mkdtemp(join(tmpdir(), "plinkfx-workbench-"));
 const stage = join(work, "app");

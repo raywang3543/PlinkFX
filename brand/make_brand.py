@@ -5,7 +5,7 @@ Builds every plinkfx brand asset from code. Change this script, never the output
     python3 brand/make_brand.py
 
 Writes SVGs directly; PNGs are rasterised with Playwright's Chromium
-(`npx playwright screenshot`), so no Python image libraries are needed.
+(`pnpm exec playwright screenshot`), so no Python image libraries are needed.
 """
 import json
 import math
@@ -112,7 +112,7 @@ def png(svg_path, png_path, w, h):
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as t:
         t.write(f'<html><body style="margin:0;background:transparent"><img src="file://{os.path.join(OUT, svg_path)}" width="{w}" height="{h}" style="display:block;image-rendering:pixelated"></body></html>')
         html = t.name
-    subprocess.run(["npx", "playwright", "screenshot", f"--viewport-size={w},{h}", "file://" + html, os.path.join(OUT, png_path)], check=True, capture_output=True)
+    subprocess.run(["pnpm", "exec", "playwright", "screenshot", f"--viewport-size={w},{h}", "file://" + html, os.path.join(OUT, png_path)], check=True, capture_output=True)
     os.unlink(html)
 
 

@@ -36,7 +36,7 @@ writeFileSync(
   "dist/catalog.json",
   JSON.stringify({ categories: cat.categories, sounds: cat.sounds.map((s: any) => ({ name: s.name, cat: s.cat, desc: s.desc, duration: s.m.duration, lufs: s.m.lufsMax, ...(s.loop && { loop: true }) })) }),
 );
-execFileSync(process.platform == "win32" ? "npx.cmd" : "npx", ["tsc", "-p", "tsconfig.build.json"], { stdio: "inherit", shell: process.platform == "win32" });
+execFileSync(process.execPath, ["node_modules/typescript/bin/tsc", "-p", "tsconfig.build.json"], { stdio: "inherit" });
 console.log("built dist/");
 // Entry-point declaration shims matching package.json "exports".
 writeFileSync("dist/core.d.ts", 'export * from "./core/index.js";\n');

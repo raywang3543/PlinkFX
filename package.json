@@ -79,8 +79,8 @@
     "gallery:dev": "vite --config vite.config.ts",
     "gallery:build": "vite build --config vite.config.ts",
     "e2e": "playwright test",
-    "check": "npm run typecheck && npm test && npm run build && npm run size",
-    "desktop:start": "npm run gallery:build && electron desktop",
+    "check": "pnpm run typecheck && pnpm test && pnpm run build && pnpm run size",
+    "desktop:start": "pnpm run gallery:build && electron desktop",
     "desktop:package": "node desktop/package-mac.mjs"
   },
   "size-limit": [
@@ -133,5 +133,11 @@
         "dist/meter.d.ts"
       ]
     }
+  },
+  "packageManager": "pnpm@10.30.1",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   }
 }
