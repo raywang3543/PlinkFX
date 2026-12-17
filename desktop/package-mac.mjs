@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,8 +13,10 @@ if (process.platform !== "darwin") throw new Error("请在 macOS 上构建应用
 
 execFileSync("npm", ["run", "gallery:build"], { cwd: root, stdio: "inherit" });
 
-const stage = await mkdtemp(join(tmpdir(), "plinkfx-workbench-"));
+const work = await mkdtemp(join(tmpdir(), "plinkfx-workbench-"));
+const stage = join(work, "app");
 try {
+  await mkdir(stage);
   const manifest = JSON.parse(await readFile(join(here, "package.json"), "utf8"));
   await writeFile(join(stage, "package.json"), JSON.stringify({ ...manifest, version, license: "MIT" }));
   await cp(join(here, "main.cjs"), join(stage, "main.cjs"));
@@ -29,6 +31,8 @@ try {
 
   const bundles = await packager({
     dir: stage,
+    // Packager clears its temp directory on startup. Keep parallel builds isolated.
+    tmpdir: work,
     out: join(root, "out", "desktop"),
     name: "PlinkFX",
     platform: "darwin",
@@ -49,5 +53,5 @@ try {
     console.log(bundle);
   }
 } finally {
-  await rm(stage, { recursive: true, force: true });
+  await rm(work, { recursive: true, force: true });
 }
